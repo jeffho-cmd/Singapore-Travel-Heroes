@@ -978,7 +978,7 @@ html,body{max-width:100%;overflow-x:hidden}button,input,textarea{touch-action:ma
  <button type="button" id="mapQuizStart" style="background:#ffda65;color:#10223a;border:2px solid #a97800;border-radius:10px;padding:12px 18px;font-weight:900;font-size:18px">🎯 Start MRT Map Quiz (20 Questions)</button>
  <button type="button" id="mapBack" style="background:#10223a;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:900">✕ Close Map</button>
  </div>
- <p style="margin:0;font-size:14px">Official LTA interactive network map. Zoom in to read station names and find interchange stations. Internet connection required.</p>
+ <p style="margin:0;font-size:14px"><b>New eastern stations (opened 26 Dec 2026):</b> TE30 Bedok South (TEL) · TE31/DT37 Sungei Bedok (TEL/DTL interchange) · DT36 Xilin (DTL).</p><p style="margin:0;font-size:14px">Official LTA interactive network map. Zoom in to read station names and find interchange stations. Internet connection required.</p>
  <iframe id="officialMrtMap" title="Official Singapore MRT and LRT map" loading="lazy" style="flex:1;min-height:200px;width:100%;border:2px solid #74869b;border-radius:12px;background:white" referrerpolicy="no-referrer" src="about:blank"></iframe>
  <a href="https://www.lta.gov.sg/content/ltagov/en/map/train.html/1000" target="_blank" rel="noopener noreferrer" style="font-size:16px;font-weight:900;text-align:center;padding:12px;background:#e4f0ff;border-radius:10px;color:#103e79">Open official LTA MRT map in browser ↗ (if the map does not appear above)</a>
  </div>
@@ -1126,14 +1126,18 @@ const missions=[
 ["Sports Training","Sengkang","NE16","Serangoon","NE12","North East Line"],["Visit a Shop","Bedok North","DT29","MacPherson","DT26","Downtown Line"],
 ["Medical Check-up","Yishun","NS13","Novena","NS20","North-South Line"],["Shopping Trip","Bedok","EW5","Bugis","EW12","East-West Line"],
 ["Meet Teacher","Ang Mo Kio","NS16","Toa Payoh","NS19","North-South Line"],["Weekend Outing","Hougang","NE14","Little India","NE7","North East Line"],
-["Collect an Item","Paya Lebar","EW8","City Hall","EW13","East-West Line"]];
+["Collect an Item","Paya Lebar","EW8","City Hall","EW13","East-West Line"],
+["Visit a Friend","Bedok South","TE30","Sungei Bedok","TE31","Thomson-East Coast Line"],
+["Work Appointment","Bayshore","TE29","Bedok South","TE30","Thomson-East Coast Line"],
+["Shopping Trip","Xilin","DT36","Sungei Bedok","DT37","Downtown Line"],
+["Visit a Workplace","Expo","DT35","Xilin","DT36","Downtown Line"]];
 const classes={swordsman:["⚔️","Swordsman","Perseverance","Restores up to 15 HP."],archer:["🏹","Archer","Eagle Eye","Highlights important travel signs."],mage:["🧙","Mage","Route Vision","Shows MRT route and direction."],guardian:["🛡️","Guardian","Calm Shield","Restores HP and helps you stay calm."],scout:["🧭","Scout","Pathfinder","Shows where to go next."]};
 let mode="mrt",avatar="🧑",cls="scout",hp=100,mp=100,mission=null,last=-1;
 let x=10,y=78,reached=false,inside=false;
 let gx=50,gy=88,laneTypes=[],queues=[[],[],[],[]],chosen=-1,gate=false,qTimer=null,gateTimer=null;
 const centers=[18,39,61,82];
 let platformChoiceDone=false,px=50,py=84,platformStage="direction",correctSide="",boardingOpen=false,alightingDone=false,trainArrived=false,passengersAlighting=false,boardTimerId=null,trainTimerId=null;
-const lineInfo={"North-South Line":{color:"#d42e12",short:"NSL",positive:"Marina South Pier",negative:"Jurong East"},"East-West Line":{color:"#009645",short:"EWL",positive:"Tuas Link",negative:"Pasir Ris"},"North East Line":{color:"#9900aa",short:"NEL",positive:"Punggol Coast",negative:"HarbourFront"},"Downtown Line":{color:"#005ec4",short:"DTL",positive:"Expo",negative:"Bukit Panjang"},"Circle Line":{color:"#f5a800",short:"CCL",positive:"Clockwise Loop",negative:"Anticlockwise Loop"},"Thomson-East Coast Line":{color:"#9d5b25",short:"TEL",positive:"Bayshore",negative:"Woodlands North"},"Sengkang LRT East Loop":{color:"#7b8994",short:"SKLE",positive:"Ranggung",negative:"Compassvale"},"Sengkang LRT West Loop":{color:"#7b8994",short:"SKLW",positive:"Renjong",negative:"Cheng Lim"},"Punggol LRT East Loop":{color:"#7b8994",short:"PGLE",positive:"Damai",negative:"Cove"},"Punggol LRT West Loop":{color:"#7b8994",short:"PGLW",positive:"Soo Teck",negative:"Sam Kee"},"Bukit Panjang LRT":{color:"#7b8994",short:"BPL",positive:"Choa Chu Kang",negative:"Bukit Panjang"}};
+const lineInfo={"North-South Line":{color:"#d42e12",short:"NSL",positive:"Marina South Pier",negative:"Jurong East"},"East-West Line":{color:"#009645",short:"EWL",positive:"Tuas Link",negative:"Pasir Ris"},"North East Line":{color:"#9900aa",short:"NEL",positive:"Punggol Coast",negative:"HarbourFront"},"Downtown Line":{color:"#005ec4",short:"DTL",positive:"Sungei Bedok",negative:"Bukit Panjang"},"Circle Line":{color:"#f5a800",short:"CCL",positive:"Clockwise Loop",negative:"Anticlockwise Loop"},"Thomson-East Coast Line":{color:"#9d5b25",short:"TEL",positive:"Sungei Bedok",negative:"Woodlands North"},"Sengkang LRT East Loop":{color:"#7b8994",short:"SKLE",positive:"Ranggung",negative:"Compassvale"},"Sengkang LRT West Loop":{color:"#7b8994",short:"SKLW",positive:"Renjong",negative:"Cheng Lim"},"Punggol LRT East Loop":{color:"#7b8994",short:"PGLE",positive:"Damai",negative:"Cove"},"Punggol LRT West Loop":{color:"#7b8994",short:"PGLW",positive:"Soo Teck",negative:"Sam Kee"},"Bukit Panjang LRT":{color:"#7b8994",short:"BPL",positive:"Choa Chu Kang",negative:"Bukit Panjang"}};
 function stationNumber(code){let m=String(code).match(/\d+/);return m?parseInt(m[0],10):0}
 function correctTerminal(){
  const line=mission[5],seq=stationSequences[line]||[];
@@ -1301,9 +1305,9 @@ const stationSequences={
 "East-West Line":["Pasir Ris EW1","Tampines EW2","Simei EW3","Tanah Merah EW4","Bedok EW5","Kembangan EW6","Eunos EW7","Paya Lebar EW8","Aljunied EW9","Kallang EW10","Lavender EW11","Bugis EW12","City Hall EW13","Raffles Place EW14","Tanjong Pagar EW15","Outram Park EW16","Tiong Bahru EW17","Redhill EW18","Queenstown EW19","Commonwealth EW20","Buona Vista EW21","Dover EW22","Clementi EW23","Jurong East EW24","Chinese Garden EW25","Lakeside EW26","Boon Lay EW27","Pioneer EW28","Joo Koon EW29","Gul Circle EW30","Tuas Crescent EW31","Tuas West Road EW32","Tuas Link EW33"],
 "North East Line":["HarbourFront NE1","Outram Park NE3","Chinatown NE4","Clarke Quay NE5","Dhoby Ghaut NE6","Little India NE7","Farrer Park NE8","Boon Keng NE9","Potong Pasir NE10","Woodleigh NE11","Serangoon NE12","Kovan NE13","Hougang NE14","Buangkok NE15","Sengkang NE16","Punggol NE17","Punggol Coast NE18"],
 "North-South Line":["Jurong East NS1","Bukit Batok NS2","Bukit Gombak NS3","Choa Chu Kang NS4","Yew Tee NS5","Kranji NS7","Marsiling NS8","Woodlands NS9","Admiralty NS10","Sembawang NS11","Canberra NS12","Yishun NS13","Khatib NS14","Yio Chu Kang NS15","Ang Mo Kio NS16","Bishan NS17","Braddell NS18","Toa Payoh NS19","Novena NS20","Newton NS21","Orchard NS22","Somerset NS23","Dhoby Ghaut NS24","City Hall NS25","Raffles Place NS26","Marina Bay NS27","Marina South Pier NS28"],
-"Downtown Line":["Bukit Panjang DT1","Cashew DT2","Hillview DT3","Hume DT4","Beauty World DT5","King Albert Park DT6","Sixth Avenue DT7","Tan Kah Kee DT8","Botanic Gardens DT9","Stevens DT10","Newton DT11","Little India DT12","Rochor DT13","Bugis DT14","Promenade DT15","Bayfront DT16","Downtown DT17","Telok Ayer DT18","Chinatown DT19","Fort Canning DT20","Bencoolen DT21","Jalan Besar DT22","Bendemeer DT23","Geylang Bahru DT24","Mattar DT25","MacPherson DT26","Ubi DT27","Kaki Bukit DT28","Bedok North DT29","Bedok Reservoir DT30","Tampines West DT31","Tampines DT32","Tampines East DT33","Upper Changi DT34","Expo DT35"],
+"Downtown Line":["Bukit Panjang DT1","Cashew DT2","Hillview DT3","Hume DT4","Beauty World DT5","King Albert Park DT6","Sixth Avenue DT7","Tan Kah Kee DT8","Botanic Gardens DT9","Stevens DT10","Newton DT11","Little India DT12","Rochor DT13","Bugis DT14","Promenade DT15","Bayfront DT16","Downtown DT17","Telok Ayer DT18","Chinatown DT19","Fort Canning DT20","Bencoolen DT21","Jalan Besar DT22","Bendemeer DT23","Geylang Bahru DT24","Mattar DT25","MacPherson DT26","Ubi DT27","Kaki Bukit DT28","Bedok North DT29","Bedok Reservoir DT30","Tampines West DT31","Tampines DT32","Tampines East DT33","Upper Changi DT34","Expo DT35","Xilin DT36","Sungei Bedok DT37"],
 "Circle Line":["Dhoby Ghaut CC1","Bras Basah CC2","Esplanade CC3","Promenade CC4","Nicoll Highway CC5","Stadium CC6","Mountbatten CC7","Dakota CC8","Paya Lebar CC9","MacPherson CC10","Tai Seng CC11","Bartley CC12","Serangoon CC13","Lorong Chuan CC14","Bishan CC15","Marymount CC16","Caldecott CC17","Botanic Gardens CC19","Farrer Road CC20","Holland Village CC21","Buona Vista CC22","one-north CC23","Kent Ridge CC24","Haw Par Villa CC25","Pasir Panjang CC26","Labrador Park CC27","Telok Blangah CC28","HarbourFront CC29","Keppel CC30","Cantonment CC31","Prince Edward Road CC32","Marina Bay CC33","Bayfront CC34"],
-"Thomson-East Coast Line":["Woodlands North TE1","Woodlands TE2","Woodlands South TE3","Springleaf TE4","Lentor TE5","Mayflower TE6","Bright Hill TE7","Upper Thomson TE8","Caldecott TE9","Stevens TE11","Napier TE12","Orchard Boulevard TE13","Orchard TE14","Great World TE15","Havelock TE16","Outram Park TE17","Maxwell TE18","Shenton Way TE19","Marina Bay TE20","Gardens by the Bay TE22","Tanjong Rhu TE23","Katong Park TE24","Tanjong Katong TE25","Marine Parade TE26","Marine Terrace TE27","Siglap TE28","Bayshore TE29"]};
+"Thomson-East Coast Line":["Woodlands North TE1","Woodlands TE2","Woodlands South TE3","Springleaf TE4","Lentor TE5","Mayflower TE6","Bright Hill TE7","Upper Thomson TE8","Caldecott TE9","Stevens TE11","Napier TE12","Orchard Boulevard TE13","Orchard TE14","Great World TE15","Havelock TE16","Outram Park TE17","Maxwell TE18","Shenton Way TE19","Marina Bay TE20","Gardens by the Bay TE22","Tanjong Rhu TE23","Katong Park TE24","Tanjong Katong TE25","Marine Parade TE26","Marine Terrace TE27","Siglap TE28","Bayshore TE29","Bedok South TE30","Sungei Bedok TE31"]};
 let tStops=[],tIndex=0,tDir=1,tMoving=false,tDoors=false,ix=50,iy=34,alightTimerId=null,behCount=0;
 const trainBeh=[
 ["🦯","The train is moving.","You are standing. What should you do?",["Hold the handrail.","Stand without holding anything.","Lean on another passenger."],0,"Hold the handrail so you are safer when the train moves."],
@@ -3894,7 +3898,12 @@ const routeBank=[
  [{line:'East-West Line',from:'Jurong East',to:'Buona Vista'},{line:'Circle Line',from:'Buona Vista',to:'Botanic Gardens'},{line:'Downtown Line',from:'Botanic Gardens',to:'Newton'}],
  [{line:'North-South Line',from:'Yishun',to:'Bishan'},{line:'Circle Line',from:'Bishan',to:'Buona Vista'},{line:'East-West Line',from:'Buona Vista',to:'Clementi'}],
  [{line:'North East Line',from:'Hougang',to:'Serangoon'},{line:'Circle Line',from:'Serangoon',to:'Botanic Gardens'},{line:'Downtown Line',from:'Botanic Gardens',to:'Beauty World'}],
- [{line:'East-West Line',from:'Bedok',to:'Paya Lebar'},{line:'Circle Line',from:'Paya Lebar',to:'Buona Vista'},{line:'East-West Line',from:'Buona Vista',to:'Jurong East'}]
+ [{line:'East-West Line',from:'Bedok',to:'Paya Lebar'},{line:'Circle Line',from:'Paya Lebar',to:'Buona Vista'},{line:'East-West Line',from:'Buona Vista',to:'Jurong East'}],
+ // New TEL–DTL interchange journeys via Sungei Bedok.
+ [{line:'Thomson-East Coast Line',from:'Bedok South',to:'Sungei Bedok'},{line:'Downtown Line',from:'Sungei Bedok',to:'Xilin'}],
+ [{line:'Downtown Line',from:'Xilin',to:'Sungei Bedok'},{line:'Thomson-East Coast Line',from:'Sungei Bedok',to:'Bedok South'}],
+ [{line:'Thomson-East Coast Line',from:'Bayshore',to:'Sungei Bedok'},{line:'Downtown Line',from:'Sungei Bedok',to:'Bugis'},{line:'East-West Line',from:'Bugis',to:'Paya Lebar'}],
+ [{line:'Downtown Line',from:'Xilin',to:'Sungei Bedok'},{line:'Thomson-East Coast Line',from:'Sungei Bedok',to:'Stevens'},{line:'Downtown Line',from:'Stevens',to:'Botanic Gardens'}]
 ];
 let transferMethodDeck=[],transferMethodHistory=[];let scenario=0,route=[],used=[],leg=0,phase='',x=50,y=80,hp=100,mana=100,started=0,timer=null,transferMethod='',transferDirection='',targetLevel=0,chosenLevel=0,waiting=false,correctAnswers=0,mistakes=[],good=[],atTransfer=false,complete=false;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -4000,7 +4009,7 @@ function nextBalancedTransferMethod(){
  const method=transferMethodDeck.shift();transferMethodHistory.push(method);return method;
 }
 function interchange(){
- const from=route[leg],to=route[leg+1];transferMethod=nextBalancedTransferMethod();transferDirection=pick(['UP','DOWN']);targetLevel=transferDirection==='UP'?3:1;chosenLevel=2;atTransfer=true;
+ const from=route[leg],to=route[leg+1];transferMethod=nextBalancedTransferMethod();transferDirection=from.to==='Sungei Bedok'?(from.line==='Thomson-East Coast Line'&&to.line==='Downtown Line'?'DOWN':'UP'):pick(['UP','DOWN']);targetLevel=transferDirection==='UP'?3:1;chosenLevel=2;atTransfer=true;
  // The transfer station first shows the actual assigned access route, not a generic transfer button.
  transferApproach();
 }
@@ -4011,7 +4020,7 @@ function transferApproach(){
  const stage=$t('trStage'),obj=$t('trObject'),sign=$t('trSigns');
  stage.classList.add('trApproach','trCorridor');
  // A real corridor layout: three facilities, arrows and a walking path. No generic sign-button shortcut.
- sign.innerHTML='<strong>🔄 TRANSFER TO '+destination.toUpperCase()+'</strong><br><span>'+arrow+' '+transferDirection+' · FOLLOW SIGNS</span>';
+ sign.innerHTML='<strong>🔄 TRANSFER TO '+destination.toUpperCase()+'</strong><br><span>'+arrow+' '+transferDirection+' · FOLLOW SIGNS</span>'+(route[leg].to==='Sungei Bedok'?'<br><small>TEL: UPPER LEVEL · DTL: LOWER LEVEL</small>':'');
  obj.style.display='none';
  stage.querySelectorAll('.trSceneItem').forEach(e=>e.remove());
  // Show only the assigned facility, at a random reachable position on screen.
@@ -4644,6 +4653,16 @@ const routeChoices=[
  [
   {kind:'BM',start:'Jurong East',end:'Botanic Gardens',bus:{service:'66',from:'Jurong East',to:'Clementi',near:'Clementi'},rail:[['EWL','Clementi','Buona Vista'],['CCL','Buona Vista','Botanic Gardens']],minutes:62},
   {kind:'MB',start:'Jurong East',end:'Botanic Gardens',rail:[['NSL','Jurong East','Bishan'],['CCL','Bishan','Botanic Gardens']],bus:{service:'66',from:'Botanic Gardens',to:'Bukit Timah',near:'Bukit Timah'},minutes:88}
+ ],
+ // New stations in Mixed Journey Scenario 1–2: both options have no MRT line transfer.
+ [
+  {kind:'BM',start:'Paya Lebar',end:'Sungei Bedok',bus:{service:'43',from:'Paya Lebar Station',to:'Bedok South Station',near:'Bedok South'},rail:[['TEL','Bedok South','Sungei Bedok']],minutes:52},
+  {kind:'BM',start:'Paya Lebar',end:'Sungei Bedok',bus:{service:'24',from:'Paya Lebar Station',to:'Expo Halls',near:'Expo'},rail:[['DTL','Expo','Sungei Bedok']],minutes:49}
+ ],
+ // New stations in Mixed Journey Scenario 5: each option has exactly two MRT line transfers.
+ [
+  {kind:'BM',start:'Paya Lebar',end:'Botanic Gardens',bus:{service:'24',from:'Paya Lebar Station',to:'Expo Halls',near:'Expo'},rail:[['DTL','Expo','Sungei Bedok'],['TEL','Sungei Bedok','Stevens'],['DTL','Stevens','Botanic Gardens']],minutes:82},
+  {kind:'BM',start:'Paya Lebar',end:'Botanic Gardens',bus:{service:'24',from:'Paya Lebar Station',to:'Expo Halls',near:'Expo'},rail:[['DTL','Expo','Bugis'],['EWL','Bugis','Paya Lebar'],['CCL','Paya Lebar','Botanic Gardens']],minutes:86}
  ]
 ];
 // LRT journeys use the existing mixed-mode route cards and rail/transfer scenes.
@@ -4674,7 +4693,7 @@ const lrtMixedPairs=[
  ]
 ];
 function candidatePair(){
- const sourceIndex = scenario<2 ? window.__mixedFirstPairs[scenario] : scenario<4 ? window.__mixedMiddlePairs[scenario-2] : 6;
+ const sourceIndex = scenario<2 ? window.__mixedFirstPairs[scenario] : scenario<4 ? window.__mixedMiddlePairs[scenario-2] : pick([6,8]);
  const pair=routeChoices[sourceIndex].map(p=>JSON.parse(JSON.stringify(p)));
  if(JSON.stringify(pair[0].rail)===JSON.stringify(pair[1].rail) && pair[0].bus?.service===pair[1].bus?.service && pair[0].lastBus?.service===pair[1].lastBus?.service){throw Error('Duplicate route alternatives: '+sourceIndex)}
  // Shuffle route positions and small waiting-time variation, not the station sequences.
@@ -4692,7 +4711,7 @@ function showSelect(){
  root.style.display='block';$('start').style.display='none';$('game').style.display='none';
  $('mxSelect').classList.remove('mxHidden');$('mxPlay').classList.add('mxHidden');$('mxSummary').classList.add('mxHidden');
  $('mxScenario').textContent='🚌🚇 SCENARIO '+(scenario+1)+'/5';
- if(scenario===0||!window.__mixedFirstPairs){window.__mixedFirstPairs=shuffle([0,1,2,3]).slice(0,2);window.__mixedMiddlePairs=shuffle([4,5]);}
+ if(scenario===0||!window.__mixedFirstPairs){window.__mixedFirstPairs=shuffle([0,1,2,3,7]).slice(0,2);window.__mixedMiddlePairs=shuffle([4,5]);}
  const pairs=(scenario>=2 && scenario<=3 && Math.random()<0.35 ? JSON.parse(JSON.stringify(Math.random()<0.4 ? bukitPanjangMixedPairs : lrtMixedPairs[scenario])) : candidatePair());$('mxTask').textContent='🎯 Go from '+pairs[0].start+' to '+pairs[0].end+'.';
  $('mxChoices').replaceChildren();chosen=null;$('mxStart').disabled=true;
  pairs.forEach((p,i)=>{
@@ -5342,8 +5361,8 @@ NS:[['Yishun','Ang Mo Kio'],['Woodlands','Yishun'],['Orchard','Somerset'],['Bish
 EW:[['Tampines','Pasir Ris'],['Queenstown','Redhill'],['Paya Lebar','Eunos'],['Clementi','Dover'],['Boon Lay','Lakeside'],['Bugis','Lavender'],['Tanjong Pagar','Outram Park'],['Bedok','Kembangan']],
 NE:[['Sengkang','Punggol'],['Serangoon','Kovan'],['Dhoby Ghaut','Little India'],['Hougang','Buangkok'],['Farrer Park','Boon Keng'],['HarbourFront','Outram Park'],['Potong Pasir','Woodleigh'],['Clarke Quay','Chinatown']],
 CC:[['Bishan','Lorong Chuan'],['Paya Lebar','Dakota'],['Botanic Gardens','Farrer Road'],['Serangoon','Bartley'],['Promenade','Esplanade'],['HarbourFront','Telok Blangah'],['Buona Vista','one-north'],['Stadium','Mountbatten']],
-DT:[['Bugis','Rochor'],['Little India','Newton'],['Botanic Gardens','Tan Kah Kee'],['Tampines','Tampines West'],['Chinatown','Telok Ayer'],['MacPherson','Ubi'],['Beauty World','King Albert Park'],['Bedok North','Bedok Reservoir']],
-TE:[['Woodlands','Woodlands South'],['Orchard','Orchard Boulevard'],['Caldecott','Upper Thomson'],['Stevens','Napier'],['Marine Parade','Tanjong Katong'],['Gardens by the Bay','Marina Bay'],['Great World','Havelock'],['Siglap','Bayshore']]
+DT:[['Bugis','Rochor'],['Little India','Newton'],['Botanic Gardens','Tan Kah Kee'],['Tampines','Tampines West'],['Chinatown','Telok Ayer'],['MacPherson','Ubi'],['Beauty World','King Albert Park'],['Bedok North','Bedok Reservoir'],['Expo','Xilin'],['Xilin','Sungei Bedok']],
+TE:[['Woodlands','Woodlands South'],['Orchard','Orchard Boulevard'],['Caldecott','Upper Thomson'],['Stevens','Napier'],['Marine Parade','Tanjong Katong'],['Gardens by the Bay','Marina Bay'],['Great World','Havelock'],['Siglap','Bayshore'],['Bayshore','Bedok South'],['Bedok South','Sungei Bedok']]
 };
 // Interchanges have multiple lines; the origin segment and the next destination unambiguously identify the required transfer.
 const transfers=[
@@ -5363,7 +5382,9 @@ const transfers=[
 ['Stevens','Downtown Line','Napier','TE'],['Stevens','Thomson-East Coast Line','Newton','DT'],
 ['Marina Bay','North South Line','Gardens by the Bay','TE'],['Marina Bay','Thomson-East Coast Line','Raffles Place','NS'],
 ['Buona Vista','East West Line','one-north','CC'],['Buona Vista','Circle Line','Dover','EW'],
-['MacPherson','Circle Line','Ubi','DT'],['MacPherson','Downtown Line','Paya Lebar','CC']
+['MacPherson','Circle Line','Ubi','DT'],['MacPherson','Downtown Line','Paya Lebar','CC'],
+['Sungei Bedok','Thomson-East Coast Line','Xilin','DT'],
+['Sungei Bedok','Downtown Line','Bedok South','TE']
 ];
 const $=id=>document.getElementById(id);const shuffle=a=>{for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let questions=[],index=0,results=[],answered=false;
@@ -5372,7 +5393,7 @@ const rand=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rand(a.length)];
 function infoBank(){
  const bank=[];
- const stations=['Bishan','Serangoon','Woodlands','Tampines','Paya Lebar','Sengkang','Jurong East','Buona Vista'];
+ const stations=['Bishan','Serangoon','Woodlands','Tampines','Paya Lebar','Sengkang','Jurong East','Buona Vista','Bedok South','Sungei Bedok','Xilin'];
  for(let i=0;i<45;i++){
   const st=pick(stations), t=rand(8), next=t+2+rand(7);
   const times=[t,next];
@@ -6073,7 +6094,9 @@ const rail=[
  {line:'East-West Line',stations:['Pasir Ris','Tampines','Simei','Tanah Merah','Bedok','Kembangan'],bus:'9'},
  {line:'North South Line',stations:['Yishun','Khatib','Yio Chu Kang','Ang Mo Kio','Bishan'],bus:'851'},
  {line:'North East Line',stations:['Hougang','Serangoon','Woodleigh','Potong Pasir','Boon Keng'],bus:'147'},
- {line:'Downtown Line',stations:['Bedok Reservoir','Kaki Bukit','Ubi','MacPherson','Mattar'],bus:'65'}
+ {line:'Downtown Line',stations:['Bedok Reservoir','Kaki Bukit','Ubi','MacPherson','Mattar'],bus:'65'},
+ {line:'Thomson-East Coast Line',stations:['Marine Terrace','Siglap','Bayshore','Bedok South','Sungei Bedok'],bus:'14'},
+ {line:'Downtown Line',stations:['Tampines East','Upper Changi','Expo','Xilin','Sungei Bedok'],bus:'35'}
 ];
 let cases=[],index=0,c=null,step='',position=12,decision='',busIndex=0,phoneDone=false,lateReason='',phoneRecipient='';
 const random=a=>a[Math.floor(Math.random()*a.length)];
@@ -6163,7 +6186,7 @@ function bus(bridging){dismiss();exitForBus=false;window.__emBridgeActive=!!brid
   'Clementi':'7','Queenstown':'51','Bugis':'7','Paya Lebar':'24',
   'Bishan':'13','Ang Mo Kio':'13','Toa Payoh':'145','Novena':'145',
   'Little India':'65','Kallang':'7','Aljunied':'7','Eunos':'7',
-  'Jurong East':'51','Woodlands':'168'
+  'Jurong East':'51','Woodlands':'168','Bedok South':'43','Sungei Bedok':'14','Xilin':'35'
  };
  const publicBusNumber=emergencyBusServices[from]||['7','65','80','851'][Math.floor(Math.random()*4)];
  const synthetic={name:firstStop,code:bridging?'BRIDGE':'ALT',opposite:firstStop+' (opposite side)',oppositeCode:bridging?'BRIDGE':'ALT',service:bridging?'BRIDGING':publicBusNumber,destination:destination,other:firstStop};
